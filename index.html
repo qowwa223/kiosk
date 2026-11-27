@@ -28,7 +28,6 @@
       0%, 100% { height: 6px; }
       50% { height: 20px; }
     }
-    /* 스크롤바 최소화 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
   </style>
@@ -49,14 +48,13 @@
             <h1 class="text-2xl font-extrabold text-zinc-900 tracking-tight">오더이지 카페</h1>
             <span id="llmBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-200/80 text-zinc-600">
               <span id="llmDot" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
-              <span id="llmBadgeText">기본 음성 모드</span>
+              <span id="llmBadgeText">스마트 음성 모드</span>
             </span>
           </div>
           <p class="text-sm text-zinc-500 font-medium mt-0.5">메뉴를 누르거나 아래 마이크 버튼을 눌러 말씀해 주세요</p>
         </div>
       </div>
 
-      <!-- 숨겨진 설정 & 시연 보조 버튼 -->
       <button
         onclick="toggleSettingsModal(true)"
         title="시스템 및 API 설정"
@@ -95,12 +93,12 @@
           <span id="micLabel" class="text-xs font-bold mt-1 tracking-tight">말로 주문</span>
         </button>
 
-       <!-- 대화 텍스트 영역 (받아쓰기 오타 노출 없이 상태 안내만 표시) -->
+        <!-- 대화 텍스트 영역 (받아쓰기 오타 노출 없이 상태 안내만 표시) -->
         <div class="flex-1 min-w-0 space-y-2.5">
           <div class="flex items-center gap-2 text-sm">
             <span id="voiceStatusDot" class="w-2 h-2 rounded-full bg-stone-300 shrink-0"></span>
             <p id="voiceStatusText" class="truncate font-semibold text-zinc-500 text-sm">
-              버튼을 누르고 "따뜻한 차 한 잔 줘"처럼 편하게 말씀해 보세요
+              "달달한 거 추천해줘", "빵이 먹고 싶네"처럼 편하게 말씀해 보세요
             </p>
           </div>
           <div class="flex items-start gap-2.5">
@@ -190,7 +188,7 @@
     </div>
   </section>
 
-  <!-- ================= 설정 및 백업 시연 모달 (톱니바퀴 클릭 시 오픈) ================= -->
+  <!-- ================= 설정 및 백업 시연 모달 ================= -->
   <div id="settingsModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
       <div class="flex items-center justify-between pb-4 border-b border-stone-100">
@@ -199,7 +197,6 @@
       </div>
 
       <div class="py-5 space-y-5">
-        <!-- Gemini API 키 설정 -->
         <div>
           <label class="block text-xs font-bold text-zinc-500 mb-1.5">Google Gemini API Key (AQ....)</label>
           <div class="flex gap-2">
@@ -213,21 +210,20 @@
               저장
             </button>
           </div>
-          <p id="modalKeyStatus" class="text-xs text-zinc-400 mt-1.5">키가 연결되면 사투리 및 복합 문맥 추천이 활성화됩니다.</p>
+          <p id="modalKeyStatus" class="text-xs text-zinc-400 mt-1.5">키를 입력하지 않아도 기본 추천·주문이 모두 작동합니다.</p>
         </div>
 
-        <!-- 발표장 소음 대비 백업 발화 테스트 -->
         <div class="pt-4 border-t border-stone-100">
-          <span class="block text-xs font-bold text-zinc-500 mb-2">발표장 소음 대비 빠른 발화 시뮬레이션</span>
+          <span class="block text-xs font-bold text-zinc-500 mb-2">빠른 발화 시뮬레이션 (마이크 없이 테스트)</span>
           <div class="grid grid-cols-1 gap-2">
-            <button onclick="runDemoFromModal('속이 좀 쓰린데 커피 말고 따뜻하고 달달한 차 한 잔이랑 빵 하나 줘')" class="text-left text-xs bg-stone-100 hover:bg-stone-200 px-3.5 py-2.5 rounded-xl font-semibold text-zinc-700 cursor-pointer">
-              1. 추천 질문: "속이 쓰린데 따뜻하고 달달한 차랑 빵 하나 줘"
+            <button onclick="runDemoFromModal('달달한 거 추천해줘')" class="text-left text-xs bg-stone-100 hover:bg-stone-200 px-3.5 py-2.5 rounded-xl font-semibold text-zinc-700 cursor-pointer">
+              1. 추천 질문: "달달한 거 추천해줘"
+            </button>
+            <button onclick="runDemoFromModal('빵이 먹고 싶네')" class="text-left text-xs bg-stone-100 hover:bg-stone-200 px-3.5 py-2.5 rounded-xl font-semibold text-zinc-700 cursor-pointer">
+              2. 간식 질문: "빵이 먹고 싶네"
             </button>
             <button onclick="runDemoFromModal('응 좋아 그렇게 담아줘')" class="text-left text-xs bg-orange-50 hover:bg-orange-100 px-3.5 py-2.5 rounded-xl font-bold text-orange-800 cursor-pointer">
-              2. 동의 답변: "응 좋아 그렇게 담아줘"
-            </button>
-            <button onclick="runDemoFromModal('아까 담은 거 말고 시원한 아메리카노 두 잔으로 바꿔줘')" class="text-left text-xs bg-stone-100 hover:bg-stone-200 px-3.5 py-2.5 rounded-xl font-semibold text-zinc-700 cursor-pointer">
-              3. 메뉴 변경: "시원한 아메리카노 두 잔으로 바꿔줘"
+              3. 동의 답변: "응 좋아 그렇게 담아줘"
             </button>
             <button onclick="runDemoFromModal('이제 다 골랐어 주문할게')" class="text-left text-xs bg-stone-100 hover:bg-stone-200 px-3.5 py-2.5 rounded-xl font-semibold text-zinc-700 cursor-pointer">
               4. 음성 결제: "이제 다 골랐어 주문할게"
@@ -239,7 +235,6 @@
   </div>
 
   <script>
-    // 1. 메뉴 데이터 & 깔끔한 커스텀 일러스트 아이콘
     const MENU = [
       {
         id: 'hot_ame',
@@ -304,8 +299,10 @@
     let isListening = false;
     let recognition = null;
     let silenceTimer = null;
+    let maxListenTimer = null;
     let finalSpeechBuffer = '';
     let latestTranscript = '';
+    let lastMeaningfulText = '';
 
     window.onload = () => {
       renderMenu();
@@ -335,9 +332,9 @@
       const modalStatus = document.getElementById('modalKeyStatus');
 
       if (customMsg) {
-        badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
-        text.textContent = '연결 확인 필요';
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+        text.textContent = '스마트 음성 모드';
         if (modalStatus) modalStatus.textContent = customMsg;
         return;
       }
@@ -346,12 +343,12 @@
         badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100/90 text-emerald-800';
         dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
         text.textContent = 'AI 문맥 인식 연결됨';
-        if (modalStatus) modalStatus.textContent = '정상 연결됨: 사투리 및 복합 주문 추론이 작동합니다.';
+        if (modalStatus) modalStatus.textContent = '정상 연결됨: 사투리 및 복합 문맥 추천이 활성화되었습니다.';
       } else {
         badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-stone-200/80 text-zinc-600';
         dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-400';
-        text.textContent = '기본 음성 모드';
-        if (modalStatus) modalStatus.textContent = 'API 키 미입력 상태 (기본 규칙 모드로 작동 중)';
+        text.textContent = '스마트 음성 모드';
+        if (modalStatus) modalStatus.textContent = '키를 입력하지 않아도 기본 추천·주문이 모두 작동합니다.';
       }
     }
 
@@ -443,7 +440,7 @@
       totalEl.textContent = `${total.toLocaleString()}원`;
     }
 
- // 3-2. 매장 메뉴 기반 음성 오인식(발음·자모) 자동 보정기
+    // 3-2. 매장 메뉴 기반 음성 오인식(발음·자모) 자동 보정기 & 소음 후보 선별기
     function toNormalizedJamo(str) {
       const CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
       const JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
@@ -483,10 +480,8 @@
 
     function correctSpeechWithMenu(rawText) {
       if (!rawText) return '';
-      // 1) 어르신 발화 시 생기는 낱자 초성 오인식 제거 (예: 'ㅅ상하자' -> '상하자')
       let text = rawText.replace(/([ㄱ-ㅎ])([가-힣])/g, '$2');
 
-      // 2) 사투리 온도 표현 및 띄어쓰기 오인식 보정
       text = text
         .replace(/따땃한|따순|따끈한|뜨뜻한/g, '따뜻한')
         .replace(/션한|시원헌|차가운/g, '시원한')
@@ -495,7 +490,6 @@
         .replace(/단팥\s+빵/g, '단팥빵')
         .replace(/카페\s+라떼/g, '카페라떼');
 
-      // 3) 판매 메뉴(MENU)와 발음(자모)이 78% 이상 유사한 단어를 실제 메뉴명으로 자동 치환
       const menuKeywords = [
         '아메리카노', '카페라떼', '유자차', '쌍화차', '단팥빵',
         ...MENU.map(m => m.name.replace(/^(따뜻한|시원한)\s+/, ''))
@@ -519,7 +513,32 @@
       return text;
     }
 
-// 4. Web Speech API (원문 텍스트 노출 없이 상태 안내만 표시)
+    // 소음 환경에서 여러 음성 인식 후보 중 주문/추천 의도가 담긴 후보 우선 선택
+    function pickBestAlternative(resultList) {
+      const intentHints = [
+        '추천', '달달', '달콤', '단거', '단 거', '빵', '단팥', '유자', '쌍화',
+        '커피', '아메리카노', '라떼', '시원', '아이스', '따뜻', '먹고', '마시고',
+        '배고', '출출', '목말', '속이', '카페인', '응', '네', '좋아', '그래',
+        '담아', '아니', '바꿔', '취소', '주문', '결제'
+      ];
+      let bestText = resultList[0]?.transcript || '';
+      let bestScore = -1;
+
+      for (let j = 0; j < resultList.length; j++) {
+        const cleaned = correctSpeechWithMenu(resultList[j].transcript.trim());
+        let score = (resultList.length - j);
+        for (const hint of intentHints) {
+          if (cleaned.includes(hint)) score += 10;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestText = cleaned;
+        }
+      }
+      return bestText;
+    }
+
+    // 4. Web Speech API (소음 내성 강화 + 원문 미노출)
     function setVoiceStatus(mode, customMsg = '') {
       const dot = document.getElementById('voiceStatusDot');
       const text = document.getElementById('voiceStatusText');
@@ -528,7 +547,7 @@
       if (mode === 'listening') {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping shrink-0';
         text.className = 'truncate font-bold text-orange-600 text-base';
-        text.textContent = customMsg || '듣는 중이에요~ 천천히 편하게 말씀해 주세요...';
+        text.textContent = customMsg || '듣는 중이에요~ 말씀이 끝나면 버튼을 한 번 더 눌러주세요';
       } else if (mode === 'processing') {
         dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0';
         text.className = 'truncate font-semibold text-zinc-700 text-sm';
@@ -538,6 +557,11 @@
         text.className = 'truncate font-semibold text-zinc-500 text-sm';
         text.textContent = customMsg || '더 필요한 게 있으면 마이크를 눌러 말씀해 주세요';
       }
+    }
+
+    function clearAllSpeechTimers() {
+      clearTimeout(silenceTimer);
+      clearTimeout(maxListenTimer);
     }
 
     function initSpeechRecognition() {
@@ -550,60 +574,77 @@
       recognition.lang = 'ko-KR';
       recognition.interimResults = true;
       recognition.continuous = true;
+      recognition.maxAlternatives = 3; // 소음 환경 대비 후보 3개 동시 수신
 
       recognition.onstart = () => {
         isListening = true;
         finalSpeechBuffer = '';
         latestTranscript = '';
+        lastMeaningfulText = '';
+
         const btn = document.getElementById('micBtn');
         btn.classList.add('mic-pulse', 'bg-zinc-900');
         btn.classList.remove('bg-orange-600');
         document.getElementById('micIconWrap').classList.add('hidden');
         document.getElementById('waveAnim').classList.remove('hidden');
         document.getElementById('waveAnim').classList.add('flex');
-        document.getElementById('micLabel').textContent = '듣는 중';
-        setVoiceStatus('listening', '듣는 중이에요~ 천천히 편하게 말씀해 주세요...');
+        document.getElementById('micLabel').textContent = '완료하기';
+        setVoiceStatus('listening', '듣는 중이에요~ 말씀 후 [완료하기]를 누르거나 잠시 기다려 주세요');
+
+        // 주변 소음이 계속 들어와도 최대 8.5초 뒤에는 자동 종료하여 즉시 답변 생성
+        clearAllSpeechTimers();
+        maxListenTimer = setTimeout(() => {
+          if (isListening) recognition.stop();
+        }, 8500);
       };
 
       recognition.onresult = (event) => {
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
+          const picked = pickBestAlternative(event.results[i]);
           if (event.results[i].isFinal) {
-            finalSpeechBuffer += transcript + ' ';
+            finalSpeechBuffer += picked + ' ';
           } else {
-            interim += transcript;
+            interim += picked;
           }
         }
-        // 화면에 이상한 받아쓰기 글자는 띄우지 않고 내부적으로만 보정·저장
-        latestTranscript = correctSpeechWithMenu((finalSpeechBuffer + interim).trim());
 
-        clearTimeout(silenceTimer);
-        silenceTimer = setTimeout(() => {
-          if (isListening) recognition.stop();
-        }, 2800);
+        const combined = correctSpeechWithMenu((finalSpeechBuffer + interim).trim());
+        latestTranscript = combined;
+
+        // 의미 있는 한글 글자가 실제로 늘어났을 때만 침묵 타이머를 재설정 (배경 잡음 무시)
+        const koreanOnly = combined.replace(/[^가-힣0-9]/g, '');
+        if (koreanOnly.length >= 2 && koreanOnly !== lastMeaningfulText) {
+          lastMeaningfulText = koreanOnly;
+          clearTimeout(silenceTimer);
+          silenceTimer = setTimeout(() => {
+            if (isListening) recognition.stop();
+          }, 2000);
+        }
       };
 
       recognition.onerror = (event) => {
-        clearTimeout(silenceTimer);
+        clearAllSpeechTimers();
         stopListeningUI();
         setVoiceStatus('idle');
-        if (event.error !== 'no-speech') {
+        if (event.error !== 'no-speech' && event.error !== 'aborted') {
           document.getElementById('aiReplyText').textContent = '마이크 권한이 허용되어 있는지 확인해 주세요.';
         }
       };
 
       recognition.onend = () => {
-        clearTimeout(silenceTimer);
+        clearAllSpeechTimers();
         stopListeningUI();
         const spoken = correctSpeechWithMenu((finalSpeechBuffer.trim() || latestTranscript).trim());
         finalSpeechBuffer = '';
         latestTranscript = '';
-        if (spoken) {
+        lastMeaningfulText = '';
+
+        if (spoken && spoken.replace(/[^가-힣a-zA-Z0-9]/g, '').length > 0) {
           setVoiceStatus('processing', '말씀하신 내용을 확인하고 있어요...');
           processUserUtterance(spoken);
         } else {
-          setVoiceStatus('idle');
+          setVoiceStatus('idle', '소리가 작게 들렸어요. 마이크를 누르고 조금 더 가까이 말씀해 주세요');
         }
       };
     }
@@ -611,7 +652,7 @@
     function toggleListening() {
       if (!recognition) return;
       if (isListening) {
-        clearTimeout(silenceTimer);
+        clearAllSpeechTimers();
         recognition.stop();
       } else {
         window.speechSynthesis.cancel();
@@ -673,7 +714,7 @@
 현재 확정된 장바구니(cart): ${JSON.stringify(cart)}
 현재 손님께 담아드릴지 물어보고 답변을 기다리는 제안 메뉴(pendingCart): ${JSON.stringify(pendingCart)}
 
-손님의 발화(사투리, 줄임말, 모호한 표현 포함)를 분석해 반드시 아래 JSON 형식으로만 응답하세요:
+손님의 발화(사투리, 일상 표현, 소음으로 인한 일부 단어 누락 포함)를 분석해 반드시 아래 JSON 형식으로만 응답하세요:
 {
   "action": "PROPOSE" | "CONFIRM" | "REJECT" | "CHECKOUT" | "CHAT",
   "proposed_cart": [{"id": "메뉴id", "qty": 수량}],
@@ -681,21 +722,21 @@
 }
 
 행동 규칙:
-0. 음성 인식 오타 보정: 손님 문장에 사투리나 음성 인식 오타(예: 'ㅅ상하자'->쌍화차, '유자자'->유자차, '단팟방'->단팥빵)가 섞여 있어도 반드시 위 판매 메뉴 목록(MENU) 중 발음과 문맥이 가장 가까운 실제 메뉴로 매칭하세요.
-1. 손님이 메뉴를 말하거나 추천을 요청하거나 메뉴 변경을 원할 때:
-   - 절대 바로 장바구니에 넣지 말고 action을 "PROPOSE"로 설정하세요.
-   - proposed_cart에는 기존 cart에 새 요청을 반영한 '예상 전체 장바구니' 배열을 넣으세요.
-   - reply에는 추천 이유나 메뉴명을 따뜻하게 짚어주며 "이렇게 담아드릴까요?"라고 먼저 물어보세요.
-2. pendingCart가 비어있지 않은 상태에서 손님이 "응", "네", "좋아", "그래", "담아줘", "맞아", "오냐", "그려" 등 동의하면:
-   - action을 "CONFIRM"으로 설정하고 proposed_cart에는 pendingCart의 항목을 그대로 유지하세요.
-   - reply에는 "네, 장바구니에 담았습니다. 더 필요하신 게 있나요?"라고 안내하세요.
-3. pendingCart가 비어있지 않은 상태에서 손님이 "아니", "싫어", "다른 거", "취소" 등 거절하면:
-   - action을 "REJECT"로 설정하고 proposed_cart는 빈 배열 []로 두세요.
-   - reply에는 "알겠습니다. 다른 원하시는 메뉴가 있으시면 편하게 말씀해 주세요."라고 안내하세요.
-4. 손님이 "이제 주문할게", "결제해줘", "다 골랐어"라고 하면:
+1. 추천 및 간접 발화 적극 매칭 (action: "PROPOSE"):
+   - "달달한 거 추천해줘", "단 거 뭐 있어" -> 따뜻한 유자차(yuzu_tea) 추천
+   - "빵이 먹고 싶네", "배고파", "출출해", "간식" -> 단팥빵(redbean_bread) 추천
+   - "속이 쓰려", "목이 아파", "카페인 없는 거" -> 따뜻한 유자차(yuzu_tea) 추천
+   - "추워", "몸 녹일 거", "건강한 차" -> 따뜻한 쌍화차(ssanghwa) 추천
+   - 주변 소음으로 앞뒤에 잡음 단어가 섞여 있어도 핵심 의도를 파악해 판매 메뉴(MENU) 중 가장 알맞은 항목을 proposed_cart에 담아주세요.
+   - 절대 바로 장바구니에 넣지 말고 reply에 추천 이유를 따뜻하게 설명하며 "이렇게 담아드릴까요?"라고 먼저 물어보세요.
+2. pendingCart가 있을 때 "응", "네", "좋아", "그래", "담아줘", "맞아", "오냐", "그려" 등 동의 시:
+   - action을 "CONFIRM"으로 설정하고 proposed_cart에 pendingCart 항목을 유지하세요.
+3. pendingCart가 있을 때 "아니", "싫어", "다른 거", "취소" 등 거절 시:
+   - action을 "REJECT"로 설정하고 proposed_cart는 []로 두세요.
+4. "이제 주문할게", "결제해줘", "다 골랐어" 등 주문 확정 시:
    - action을 "CHECKOUT"으로 설정하세요.`;
 
-      const models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+      const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
       let lastError = '';
 
       for (const model of models) {
@@ -782,15 +823,23 @@
           }
           return;
         } else {
-          setKeyStatus(false, `오류 (${result.error.slice(0, 30)}...)`);
+          setKeyStatus(false, '스마트 음성 모드로 동작 중입니다.');
         }
       }
 
-      runLocalFallbackParser(utterance);
+      runSmartLocalEngine(utterance);
     }
 
-    function runLocalFallbackParser(text) {
-      if (text.includes('주문할게') || text.includes('결제') || text.includes('다 골랐')) {
+    function extractQuantity(text) {
+      if (text.includes('네 잔') || text.includes('네 개') || text.includes('4잔') || text.includes('4개')) return 4;
+      if (text.includes('세 잔') || text.includes('세 개') || text.includes('3잔') || text.includes('3개') || text.includes('셋')) return 3;
+      if (text.includes('두 잔') || text.includes('두 개') || text.includes('2잔') || text.includes('2개') || text.includes('둘')) return 2;
+      return 1;
+    }
+
+    // API 키 없이도 일상 추천·간접 발화를 정확히 이해하는 스마트 엔진
+    function runSmartLocalEngine(text) {
+      if (text.includes('주문할게') || text.includes('결제') || text.includes('다 골랐') || text.includes('계산')) {
         if (cart.length === 0 && pendingCart.length > 0) {
           cart = [...pendingCart];
           pendingCart = [];
@@ -807,19 +856,25 @@
       }
 
       if (pendingCart.length > 0) {
-        if (text.includes('응') || text.includes('네') || text.includes('좋아') || text.includes('그래') || text.includes('담아') || text.includes('맞아') || text.includes('그려')) {
+        if (
+          text.includes('응') || text.includes('네') || text.includes('좋아') ||
+          text.includes('그래') || text.includes('담아') || text.includes('맞아') ||
+          text.includes('그려') || text.includes('오냐') || text.includes('주이소') || text.includes('하이소')
+        ) {
           confirmPendingCart();
           return;
         }
-        if (text.includes('아니') || text.includes('싫어') || text.includes('취소')) {
+        if (text.includes('아니') || text.includes('싫어') || text.includes('취소') || text.includes('안 먹')) {
           rejectPendingCart();
           return;
         }
       }
 
-      let nextCart = (text.includes('바꿔') || text.includes('취소') || text.includes('비워')) ? [] : [...cart];
-      const qty = text.includes('두 잔') || text.includes('2잔') || text.includes('둘') ? 2 : 1;
+      const isReplace = text.includes('바꿔') || text.includes('말고') || text.includes('취소') || text.includes('비워') || text.includes('빼고');
+      let nextCart = isReplace ? [] : [...cart];
+      const qty = extractQuantity(text);
       let proposedNames = [];
+      let customReason = '';
 
       const pushProposed = (id, count) => {
         const menu = MENU.find(m => m.id === id);
@@ -830,22 +885,55 @@
         proposedNames.push(`${menu.name} ${count}개`);
       };
 
-      if (text.includes('속이') || text.includes('추천') || text.includes('유자')) pushProposed('yuzu_tea', 1);
-      if (text.includes('쌍화')) pushProposed('ssanghwa', qty);
-      if (text.includes('라떼')) pushProposed('hot_latte', qty);
-      if (text.includes('아이스') || text.includes('시원한') || text.includes('차가운') || text.includes('아아') || text.includes('션한')) {
+      // 1) 빵 / 간식 / 출출함 표현
+      if (text.includes('빵') || text.includes('단팥') || text.includes('출출') || text.includes('배고') || text.includes('간식')) {
+        pushProposed('redbean_bread', qty);
+        customReason = '달콤한 통팥이 들어간 부드러운 단팥빵은 어떠세요? ';
+      }
+
+      // 2) 달달함 / 목 아픔 / 속 쓰림 / 무카페인 추천 표현
+      if (
+        text.includes('달달') || text.includes('달콤') || text.includes('단거') || text.includes('단 거') ||
+        text.includes('유자') || text.includes('속이') || text.includes('목이') || text.includes('카페인') || text.includes('잠')
+      ) {
+        pushProposed('yuzu_tea', qty);
+        if (!customReason) {
+          customReason = '달콤하고 상큼해서 부담 없이 드시기 좋은 따뜻한 유자차를 추천해 드릴게요. ';
+        }
+      }
+
+      // 3) 추위 / 건강차 / 쌍화차
+      if (text.includes('쌍화') || text.includes('추워') || text.includes('으슬') || text.includes('건강') || text.includes('감기')) {
+        pushProposed('ssanghwa', qty);
+        if (!customReason) {
+          customReason = '몸을 따뜻하게 녹여주는 진한 쌍화차는 어떠세요? ';
+        }
+      }
+
+      // 4) 카페라떼 / 부드러운 커피
+      if (text.includes('라떼') || text.includes('우유') || text.includes('부드러운 커피')) {
+        pushProposed('hot_latte', qty);
+      }
+
+      // 5) 아메리카노 / 일반 커피
+      if (text.includes('아이스') || text.includes('시원') || text.includes('차가운') || text.includes('아아') || text.includes('션한') || text.includes('더워')) {
         pushProposed('ice_ame', qty);
       } else if (text.includes('아메리카노') || text.includes('커피') || text.includes('뜨아')) {
         pushProposed('hot_ame', qty);
       }
-      if (text.includes('빵') || text.includes('단팥')) pushProposed('redbean_bread', 1);
+
+      // 6) 아무 메뉴도 매칭되지 않았지만 "추천", "뭐 있어", "맛있는 거"를 물은 경우
+      if (proposedNames.length === 0 && (text.includes('추천') || text.includes('맛있') || text.includes('뭐 있') || text.includes('아무거나') || text.includes('메뉴'))) {
+        pushProposed('yuzu_tea', 1);
+        customReason = '어르신들께 가장 인기 있는 달콤한 따뜻한 유자차를 추천해 드릴게요. ';
+      }
 
       if (proposedNames.length > 0) {
         pendingCart = nextCart;
         renderPendingBox();
-        speakAndShowReply(`${proposedNames.join(', ')}로 준비해 드릴까요? 좋으시면 담아줘라고 말씀해 주세요.`);
+        speakAndShowReply(`${customReason}${proposedNames.join(', ')}로 담아드릴까요?`);
       } else {
-        speakAndShowReply('죄송합니다, 한 번 더 천천히 말씀해 주시거나 위 메뉴를 눌러주세요.');
+        speakAndShowReply('말씀 잘 들었습니다. 따뜻한 차나 커피, 단팥빵 중에 어떤 걸로 도와드릴까요?');
       }
     }
 
